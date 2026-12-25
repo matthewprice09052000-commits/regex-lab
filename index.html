@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>regex-lab</title>
+  <style>
+    :root { --bg:#eef2f6; --card:#ffffff; --fg:#0f172a; --muted:#475569; --accent:#0d9488; --border:#cbd5e1; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--fg); padding:32px 16px; }
+    main { max-width:680px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; }
+    h1 { margin:0 0 6px; font-size:1.45rem; }
+    p { margin:0 0 18px; color:var(--muted); }
+    label { display:flex; flex-direction:column; gap:6px; margin-bottom:12px; font-size:0.86rem; color:var(--muted); }
+    input, textarea { background:var(--bg); color:var(--fg); border:1px solid var(--border); border-radius:8px; padding:9px 10px; font-size:0.95rem; font-family:inherit; }
+    button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:8px 14px; font-weight:600; cursor:pointer; margin-bottom:12px; }
+    pre { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:14px; overflow:auto; white-space:pre-wrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>regex-lab</h1>
+    <p>Fast browser regex match tester with capture group inspector</p>
+    <label>Pattern<input id="pat" value="([a-z]+)-(\d+)" /></label>
+     <label>Flags<input id="flg" value="g" /></label>
+     <label>Sample Text<textarea id="txt" rows="4">node-104 alpha-22 beta-9</textarea></label>
+     <pre id="out"></pre>
+  </main>
+  <script>
+    function go(){try{const re=new RegExp(pat.value,flg.value);const m=[...txt.value.matchAll(re)];out.textContent=`Matches: ${m.length}\n`+m.map((x,i)=>`#${i+1}: ${x[0]} | groups=${JSON.stringify(x.slice(1))}`).join('\n');}catch(e){out.textContent='Error: '+e.message;}}[pat,flg,txt].forEach(e=>e.oninput=go);go();
+  </script>
+</body>
+</html>
